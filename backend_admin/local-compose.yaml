@@ -1,0 +1,50 @@
+version: '2.3'
+
+services:
+  admin_api:
+    container_name: admin_api
+    build:
+      dockerfile: Dockerfile
+      context: .
+      target: build
+    restart: on-failure:5
+    environment:
+      REDIS_HOST: redis
+      DB_HOST: postgres
+      MINIO_HOST: minio
+    ports:
+      - 3010:3010
+    env_file:
+      - .env
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    restart: on-failure:5
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: jiKdlfbujuHldnIopmksFJjkl1233879876NJknij
+      POSTGRES_DB: barca
+    ports: 
+      - 5432:5432
+  minio:
+    image: minio/minio
+    mem_limit: 2g
+    container_name: minio
+    restart: on-failure:5
+    expose:
+      - 9000
+      - 9001
+    ports:
+      - 9000:9000
+      - 9001:9001
+    environment:
+      MINIO_ACCESS_KEY: barca.2023-2024.minio
+      MINIO_SECRET_KEY: miniovisualpanelpass
+    command: server /data --console-address ":9001"
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    restart: on-failure:5
+    ports:
+      - 6379:6379
+

@@ -1,0 +1,17 @@
+node_modules
+
+*.log
+*.md 
+
+.cache
+.babel-cache
+.cache-loader
+
+build
+dist
+
+.vscode
+.idea
+
+.git
+.gitignore

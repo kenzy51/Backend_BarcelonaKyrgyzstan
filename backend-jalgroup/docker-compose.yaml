@@ -1,0 +1,25 @@
+version: '2.3'
+
+services:
+  user_api:
+    container_name: user_api
+    build:
+      dockerfile: Dockerfile
+      context: .
+      target: build
+    restart: on-failure
+    environment:
+      REDIS_HOST: redis
+      DB_HOST: postgres
+    expose:
+      - 3000
+    ports:
+      - 3000:3000
+    env_file:
+      - .env
+    networks:
+      - dev_networks
+networks:
+  dev_networks:
+    name: barca_dev
+    external: true

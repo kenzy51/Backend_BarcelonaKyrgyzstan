@@ -1,0 +1,23 @@
+version: '2.3'
+
+services:
+  admin_api:
+    container_name: admin_api
+    build:
+      dockerfile: Dockerfile
+      context: .
+      target: build
+    restart: on-failure
+    environment:
+      REDIS_HOST: redis
+      DB_HOST: postgres
+    ports:
+      - 3010:3010
+    env_file:
+      - .env
+    networks:
+      - dev_networks
+networks:
+  dev_networks:
+    external: true
+    name: barcelona

@@ -1,0 +1,34 @@
+import {
+  BadRequestException,
+  CallHandler,
+  ExecutionContext,
+  Injectable,
+  NestInterceptor,
+  NotFoundException,
+} from '@nestjs/common';
+import { map, Observable } from 'rxjs';
+import { AdminUsersRepository } from '@modules/admin/user/repositories';
+
+@Injectable()
+export class UsersInterceptor implements NestInterceptor {
+  constructor(private readonly _usersRepository: AdminUsersRepository) {}
+  async intercept(
+    context: ExecutionContext,
+    next: CallHandler,
+  ): Promise<Observable<any>> {
+    const request = context.switchToHttp().getRequest();
+
+    const id = request.params.id;
+    if (!id || id === 'null')
+      throw new BadRequestException('Id должен быть передан');
+    const user = await this._usersRepository.findById(id);
+    if (!user) throw new NotFoundException('User Не найден');
+
+    return next.handle().pipe(
+      map((data) => ({
+        ...data,
+        user,
+      })),
+    );
+  }
+}
